@@ -1,0 +1,77 @@
+name: Deploy to ZfN Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zfn-test
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Astro Website
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+
+    environment:
+      name: test.owl-ml
+      url: http://test.owl-ml.uni-bremen.de
+
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      ZFN_SSH_HOST: ${{ vars.ZFN_SSH_HOST }}
+      ZFN_SSH_USER: ${{ vars.ZFN_SSH_USER }}
+      ZFN_DEPLOY_PATH: ${{ vars.ZFN_DEPLOY_PATH }}
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Astro website
+        run: npm run build
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.ZFN_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.ZFN_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d "$HOME/.ssh"
+
+          printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Deploy to ZfN
+        run: |
+          test -f dist/index.html
+
+          test -n "$ZFN_SSH_HOST"
+          test -n "$ZFN_SSH_USER"
+          test -n "$ZFN_DEPLOY_PATH"
+          test -n "$SITE_URL"
+
+          rsync -avz \
+            -e "ssh -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            dist/ \
+            "${ZFN_SSH_USER}@${ZFN_SSH_HOST}:${ZFN_DEPLOY_PATH}"
+
+      - name: Verify deployment
+        run: |
+          curl -fsS "$SITE_URL/" > /dev/null
+          echo "Deployment successful!"
