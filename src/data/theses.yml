@@ -6,6 +6,7 @@
 - { student: Mohamed Amine Kina, title: Delta-Memory Construction for Continual Learning, degree: MSc, status: ongoing, institution: Universität Bremen, themes: [mc, cl] }
 - { student: Christian Penner, title: Unlearning Confounders in Continual ML, degree: MSc, status: ongoing, institution: Universität Bremen, themes: [cl] }
 - { student: Michel Ruge, title: Rational Neuron Regularization in Continual Learning, degree: MSc, status: ongoing, institution: Universität Bremen, themes: [cl] }
+- { student: Louis Josef Unruh, title: Fairness-Aware Replay for Continual Deepfake Detection, degree: BSc, status: ongoing, institution: Universität Bremen, themes: [cl, pai] }
 - { student: Etienne Steuer, title: Model Merging of Differently Sized Neural Networks, degree: BSc, status: completed, date: 2026, institution: Universität Bremen, themes: [mc] }
 - { student: Raven Hölting, title: Context-dependent Token Reduction for Language Models, degree: MSc, status: completed, date: 2026, institution: Universität Bremen, themes: [mc] }
 - { student: Oliver Böse, title: Tracing the Evolution of Fairness in AI-Face Detection Using Continual Learning, degree: BSc, status: completed, date: 2026-02, institution: Universität Bremen, themes: [cl, pai] }
