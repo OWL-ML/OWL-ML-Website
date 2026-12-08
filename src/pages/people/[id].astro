@@ -182,11 +182,19 @@ const hasBio = Boolean(person.body?.trim());
       {isStaff ? (
         <section class="card about" aria-labelledby="contact-for-h">
           <h2 id="contact-for-h">Contact {firstName} about</h2>
-          <ul class="contact-for">
-            {d.contact_for.map((c) => (
-              <li class:list={[isPlaceholder(c) && 'placeholder']}>{c}</li>
-            ))}
-          </ul>
+          {d.contact_for.length === 1 ? (
+            <p
+              class:list={['contact-for-single', isPlaceholder(d.contact_for[0]) && 'placeholder']}
+            >
+              {d.contact_for[0]}
+            </p>
+          ) : (
+            <ul class="contact-for">
+              {d.contact_for.map((c) => (
+                <li class:list={[isPlaceholder(c) && 'placeholder']}>{c}</li>
+              ))}
+            </ul>
+          )}
         </section>
       ) : (
         <>
@@ -594,6 +602,10 @@ const hasBio = Boolean(person.body?.trim());
     display: flex;
     flex-direction: column;
     gap: 6px;
+    color: var(--body);
+  }
+  .contact-for-single {
+    margin: 0;
     color: var(--body);
   }
   .list-h {
