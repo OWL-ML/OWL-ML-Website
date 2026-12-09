@@ -1,4 +1,4 @@
-name: Deploy to ZfN Test
+name: Deploy to ZfN Server
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: zfn-test
+  group: zfn-deployment
   cancel-in-progress: false
 
 jobs:
@@ -18,8 +18,7 @@ jobs:
 
     environment:
       name: test.owl-ml
-      url: http://test.owl-ml.uni-bremen.de
-
+      url: https://owl-ml.uni-bremen.de
     env:
       SITE_URL: ${{ vars.SITE_URL }}
       ZFN_SSH_HOST: ${{ vars.ZFN_SSH_HOST }}
@@ -73,5 +72,11 @@ jobs:
 
       - name: Verify deployment
         run: |
-          curl -fsS "$SITE_URL/" > /dev/null
+          ssh -i "$HOME/.ssh/id_ed25519" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "${ZFN_SSH_USER}@${ZFN_SSH_HOST}" \
+            "test -f '${ZFN_DEPLOY_PATH}index.html'"
+
           echo "Deployment successful!"
