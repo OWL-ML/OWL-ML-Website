@@ -13,7 +13,7 @@ const isNewerHostedLabel = (r) =>
   r.kind === 'runner-label' && newerHostedLabels.some((l) => r.message.startsWith(`label "${l}"`));
 // The bundled actionlint does not recognize GitHub's valid vars context.
 const isVarsContextFalsePositive = (r, file) =>
-  file === 'deploy-zfn-test.yml' &&
+  file === 'deploy-zfn.yml' &&
   r.kind === 'expression' &&
   r.message.startsWith('undefined variable "vars"');
 let problems = 0;

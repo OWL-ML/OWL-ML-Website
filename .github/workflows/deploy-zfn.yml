@@ -1,6 +1,11 @@
 name: Deploy to ZfN Server
 
+# Publishes the site at https://owl-ml.uni-bremen.de (docs/DEPLOYMENT.md): builds `main` and
+# copies it to the ZfN web server on every merge to `main`, or when started by hand
+# (Actions → Deploy to ZfN Server → Run workflow).
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -65,7 +70,16 @@ jobs:
           test -n "$ZFN_DEPLOY_PATH"
           test -n "$SITE_URL"
 
-          rsync -avz \
+          # --delete makes the server folder an exact copy of the build, so removed pages go
+          # offline too. It also deletes anything else in that folder: the path must be the
+          # site's own folder, absolute, ending in "/", and never "/" itself.
+          case "$ZFN_DEPLOY_PATH" in
+            /) echo "ZFN_DEPLOY_PATH must not be /" >&2; exit 1 ;;
+            /*/) ;;
+            *) echo "ZFN_DEPLOY_PATH must be absolute and end in /" >&2; exit 1 ;;
+          esac
+
+          rsync -avz --delete-after \
             -e "ssh -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" \
             dist/ \
             "${ZFN_SSH_USER}@${ZFN_SSH_HOST}:${ZFN_DEPLOY_PATH}"
