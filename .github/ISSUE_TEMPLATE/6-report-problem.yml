@@ -8,7 +8,7 @@ body:
     attributes:
       label: Page
       description: The address of the page.
-      placeholder: https://owl-ml.com/people/
+      placeholder: https://owl-ml.uni-bremen.de/people/
     validations:
       required: true
   - type: textarea
