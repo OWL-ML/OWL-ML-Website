@@ -2,7 +2,6 @@
 policy:
   offer:
     - Participation in structured programs, including one with Mahidol University (Thailand), as well as DAAD and Erasmus.
-    - Support for applications to such programs or other funding schemes, given mutual interest.
     - Hosting interns when the sending institution provides dedicated funding.
   cannot_offer:
     - An open-position internship program for undergraduates, as is common in the US.

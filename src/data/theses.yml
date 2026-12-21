@@ -4,11 +4,12 @@
 # /theses/archive/, without theme tags.
 - { student: Maximilian Neumann, title: "From One Robot to Many: Progressive Probabilistic Circuits for Skill Transfer in Robot Simulation", degree: MSc, status: ongoing, institution: Universität Bremen, themes: [gd, cl] }
 - { student: Mohamed Amine Kina, title: Delta-Memory Construction for Continual Learning, degree: MSc, status: ongoing, institution: Universität Bremen, themes: [mc, cl] }
-- { student: Christian Penner, title: Unlearning Confounders in Continual ML, degree: MSc, status: ongoing, institution: Universität Bremen, themes: [cl] }
 - { student: Michel Ruge, title: Rational Neuron Regularization in Continual Learning, degree: MSc, status: ongoing, institution: Universität Bremen, themes: [cl] }
 - { student: Louis Josef Unruh, title: Fairness-Aware Replay for Continual Deepfake Detection, degree: BSc, status: ongoing, institution: Universität Bremen, themes: [cl, pai] }
-- { student: Etienne Steuer, title: Model Merging of Differently Sized Neural Networks, degree: BSc, status: completed, date: 2026, institution: Universität Bremen, themes: [mc] }
-- { student: Raven Hölting, title: Context-dependent Token Reduction for Language Models, degree: MSc, status: completed, date: 2026, institution: Universität Bremen, themes: [mc] }
+- { student: Vamsi Teja Andhavarapu, title: Data- and Gradient-Free Knowledge Distillation via Monte Carlo Decision Boundary Sampling, degree: MSc, status: ongoing, institution: Universität Bremen, themes: [gd] }
+- { student: Christian Penner, title: Identifying and Mitigating the Influence of Confounders in Continual Learning, degree: MSc, status: completed, date: 2026-12, institution: Universität Bremen, themes: [cl] }
+- { student: Etienne Steuer, title: Model Merging of Differently Sized Neural Networks, degree: BSc, status: completed, date: 2026-10, institution: Universität Bremen, themes: [mc] }
+- { student: Raven Hölting, title: Context-dependent Token Reduction for Language Models, degree: MSc, status: completed, date: 2026-10, institution: Universität Bremen, themes: [mc] }
 - { student: Oliver Böse, title: Tracing the Evolution of Fairness in AI-Face Detection Using Continual Learning, degree: BSc, status: completed, date: 2026-02, institution: Universität Bremen, themes: [cl, pai] }
 - { student: Lara Munderloh, title: Continual Semantic Segmentation for Urban Surfaces, degree: MSc, status: completed, date: 2025-12, institution: Universität Bremen, themes: [cl] }
 - { student: Ronja Schloen, title: Detecting Anomalies in Critical Infrastructure with Generative Models, degree: MSc, status: completed, date: 2025-12, institution: Universität Bremen, themes: [gd] }
